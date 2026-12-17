@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
           name,
           phone: phoneVal,
           email,
-          program: data.program ?? "Marketing Management",
+          program: data.program ?? "Marketing Management Strategy",
           batch_mode: data.mode === "offline" ? "offline" : "online",
           schedule: data.schedule ?? null,
           start_date: data.start_date ?? null,

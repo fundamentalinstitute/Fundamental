@@ -110,7 +110,7 @@ export default async function ArticlePage({
           <div className="card flex flex-col items-start gap-3 border-brand sm:flex-row sm:items-center">
             <div className="flex-1">
               <p className="text-sm font-bold">
-                This is what the Marketing Management program covers, live.
+                This is what the Marketing Management Strategy program covers, live.
               </p>
             </div>
             <Link href="/programs/marketing-management" className="btn-primary">

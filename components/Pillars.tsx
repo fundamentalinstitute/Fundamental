@@ -12,7 +12,7 @@ export default function Pillars({ heading }: { heading: string }) {
         <div className="card flex flex-col items-start gap-3">
           <h3 className="text-base font-bold">Training</h3>
           <span className="chip-solid">Live now</span>
-          <p className="text-sm">Marketing Management</p>
+          <p className="text-sm">Marketing Management Strategy</p>
           <Link href="/programs/marketing-management" className="btn-primary mt-auto px-4 py-2 text-xs">
             View program
           </Link>

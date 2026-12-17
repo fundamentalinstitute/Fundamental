@@ -4,9 +4,8 @@ import { buildMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import Accordion from "@/components/Accordion";
 import FinalCta from "@/components/FinalCta";
-import LeadForm from "@/components/LeadForm";
 import { formatINR } from "@/lib/site-config";
-import { getBatches, getFaq, getProgram } from "@/lib/cms";
+import { getBatches, getCourses, getFaq, getProgram } from "@/lib/cms";
 
 export const generateMetadata = () =>
   buildMetadata({
@@ -16,17 +15,14 @@ export const generateMetadata = () =>
       "Short, live programs that end with a job-ready portfolio, not just a PDF.",
   });
 
-const comingSoon = [
-  { name: "Business Foundations", meta: "Coming soon · live" },
-  { name: "Startup Marketing", meta: "Coming soon · live" },
-];
-
 export default async function ProgramsPage() {
-  const [batches, program, faq] = await Promise.all([
+  const [batches, program, faq, courses] = await Promise.all([
     getBatches(),
     getProgram(),
     getFaq("home"),
+    getCourses(),
   ]);
+  const otherCourses = courses.filter((c) => c.slug !== "marketing-management");
   return (
     <>
       <PageSeoJsonLd path="/programs" />
@@ -44,9 +40,10 @@ export default async function ProgramsPage() {
       {/* FOLD 02: CATEGORY TABS */}
       <Section>
         <div className="flex flex-wrap gap-2">
-          <span className="chip-solid">Marketing (live)</span>
-          <span className="chip">Business (coming)</span>
-          <span className="chip">Startup (coming)</span>
+          <span className="chip-solid">Marketing</span>
+          <span className="chip">Startup</span>
+          <span className="chip">Business Communication</span>
+          <span className="chip">Career</span>
         </div>
       </Section>
 
@@ -60,7 +57,7 @@ export default async function ProgramsPage() {
             <h2 className="text-base font-bold">{program.title}</h2>
             <p className="text-xs text-muted">{program.cardPromise}</p>
             <p className="text-xs">
-              50 hours · 3 months · Online or Offline · from{" "}
+              72 hours · 6 months · Online or Offline · from{" "}
               {formatINR(batches.online.offerPrice)} · Certificate
             </p>
             <span className="chip-solid w-fit">Enrolling now</span>
@@ -72,21 +69,39 @@ export default async function ProgramsPage() {
             </Link>
           </div>
 
-          {comingSoon.map((p) => (
-            <div key={p.name} className="card flex flex-col gap-3">
+          {otherCourses.map((c) => (
+            <div key={c.slug} className="card flex flex-col gap-3">
               <div className="flex h-24 items-center justify-center rounded-md bg-mist text-xs text-muted">
-                Coming soon
+                Program image
               </div>
-              <h2 className="text-base font-bold">{p.name}</h2>
-              <p className="text-xs text-muted">{p.meta}</p>
-              <LeadForm
-                leadType="notify-program"
-                extra={{ program: p.name }}
-                fields={[{ name: "email", label: "Email", type: "email", required: true }]}
-                submitLabel="Notify me"
-                inlineSuccess="Noted — we'll email you when this opens."
-                className="mt-auto"
-              />
+              <h2 className="text-base font-bold">{c.name}</h2>
+              <p className="text-xs">
+                Online: {c.modes.online.days}, {c.modes.online.timing} ·{" "}
+                {c.modes.online.duration} ·{" "}
+                <span className="font-semibold">{formatINR(c.modes.online.offerPrice)}</span>{" "}
+                <span className="text-muted line-through">{formatINR(c.modes.online.listPrice)}</span>
+              </p>
+              <p className="text-xs">
+                Offline ({c.modes.offline.location}): {c.modes.offline.days},{" "}
+                {c.modes.offline.timing} · {c.modes.offline.duration} ·{" "}
+                <span className="font-semibold">{formatINR(c.modes.offline.offerPrice)}</span>{" "}
+                <span className="text-muted line-through">{formatINR(c.modes.offline.listPrice)}</span>
+              </p>
+              <span className="chip-solid w-fit">Enrolling now</span>
+              <div className="mt-auto flex gap-2">
+                <Link
+                  href={`/enrol?course=${c.slug}&mode=online`}
+                  className="btn-primary px-4 py-2 text-xs"
+                >
+                  Enrol Online
+                </Link>
+                <Link
+                  href={`/enrol?course=${c.slug}&mode=offline`}
+                  className="btn-secondary px-4 py-2 text-xs"
+                >
+                  Enrol Offline
+                </Link>
+              </div>
             </div>
           ))}
         </div>

@@ -24,9 +24,9 @@ import {
 export const generateMetadata = () =>
   buildMetadata({
     path: "/programs/marketing-management",
-    title: "Marketing Management — 50 live hours, 3 months",
+    title: "Marketing Management Strategy — 72 live hours, 6 months",
     description:
-      "Live Marketing Management program in Pune and online. Small batches, weekly real briefs, certificate, internship for the top 20%.",
+      "Live Marketing Management Strategy program in Pune and online. Small batches, weekly real briefs, certificate, internship for the top 20%.",
   });
 
 const subnav = [
@@ -121,8 +121,8 @@ export default async function ProgramPage({
             <h1 className="text-4xl font-bold sm:text-5xl">{program.title}</h1>
             <p className="text-base">{program.promise}</p>
             <div className="flex flex-wrap gap-2">
-              <span className="chip">50 hours</span>
-              <span className="chip">3 months</span>
+              <span className="chip">72 hours</span>
+              <span className="chip">6 months</span>
               <span className="chip">Live</span>
               <span className="chip">Certificate</span>
               <span className="chip">Internship for the top 20%</span>
@@ -198,7 +198,7 @@ export default async function ProgramPage({
       {/* FOLD 05: HOW THE 3 MONTHS RUN */}
       <Section>
         <div className="flex flex-col gap-5">
-          <h2 className="section-title">How the 3 months run</h2>
+          <h2 className="section-title">How the 6 months run</h2>
           <div className="flex flex-col gap-4">
             {[
               ["Weeks 1 to 12", "Live classes on your mode's schedule"],

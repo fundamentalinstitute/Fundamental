@@ -8,8 +8,8 @@ const columns = [
   {
     title: "Programs",
     links: [
-      { label: "Marketing Management (Online)", href: "/programs/marketing-management?mode=online" },
-      { label: "Marketing Management (Offline)", href: "/programs/marketing-management?mode=offline" },
+      { label: "Marketing Management Strategy (Online)", href: "/programs/marketing-management?mode=online" },
+      { label: "Marketing Management Strategy (Offline)", href: "/programs/marketing-management?mode=offline" },
       { label: "Upcoming programs", href: "/programs" },
       { label: "Download brochure", href: "/brochure" },
     ],

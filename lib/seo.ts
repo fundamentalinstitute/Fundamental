@@ -7,7 +7,7 @@ export const SITE_NAME = "Fundamental Institute";
 export const DEFAULT_TITLE =
   "Fundamental Institute — Not a course. A career correction.";
 export const DEFAULT_DESCRIPTION =
-  "Live, practitioner-led Marketing Management program in Pune and online. 50 live hours, small batches, internship for the top 20%.";
+  "Live, practitioner-led Marketing Management Strategy program in Pune and online. 72 live hours, small batches, internship for the top 20%.";
 
 interface PageSeoDoc {
   metaTitle?: string | null;
