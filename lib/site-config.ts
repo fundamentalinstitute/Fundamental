@@ -57,7 +57,7 @@ export const batches: Record<BatchMode, Batch> = {
     mode: "offline",
     label: "Offline",
     schedule: "Sat and Sun, 2 to 4 PM",
-    startDate: "15 Feb 2027",
+    startDate: "13 Feb 2027",
     seats: 15,
     seatsLeft: 13,
     listPrice: 89999,
