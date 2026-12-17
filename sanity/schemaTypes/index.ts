@@ -97,6 +97,40 @@ const batch = defineType({
   preview: { select: { title: "label", subtitle: "startDate" } },
 });
 
+
+/** One mode (online/offline) of a course — timing, size and fees. */
+const courseModeFields = [
+  defineField({ name: "days", type: "string", description: 'e.g. "Mon, Wed, Fri"' }),
+  defineField({ name: "timing", type: "string", description: 'e.g. "9 to 10 PM"' }),
+  defineField({ name: "lectures", type: "number" }),
+  defineField({ name: "hours", type: "number", description: "Total learning hours" }),
+  defineField({ name: "duration", type: "string", description: 'e.g. "6 months"' }),
+  defineField({ name: "listPrice", type: "number", description: "Full fee in ₹" }),
+  defineField({ name: "offerPrice", type: "number", description: "Discounted fee in ₹" }),
+  defineField({ name: "seats", type: "number" }),
+  defineField({ name: "location", type: "string", description: '"Live online" or the studio address' }),
+];
+
+const course = defineType({
+  name: "course",
+  title: "Course",
+  type: "document",
+  fields: [
+    defineField({ name: "name", type: "string", validation: (r) => r.required() }),
+    defineField({
+      name: "slug",
+      type: "slug",
+      options: { source: "name" },
+      description: "Must match the site slug: marketing-management, startup-course, business-communication or career-transformation",
+      validation: (r) => r.required(),
+    }),
+    defineField({ name: "order", type: "number", description: "Display order (1 = first)" }),
+    defineField({ name: "online", title: "Online batch", type: "object", fields: courseModeFields }),
+    defineField({ name: "offline", title: "Offline batch", type: "object", fields: courseModeFields }),
+  ],
+  preview: { select: { title: "name" } },
+});
+
 const homePage = defineType({
   name: "homePage",
   title: "Home page",
@@ -522,6 +556,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
   whatsappMessages,
   batch,
+  course,
   homePage,
   founder,
   program,

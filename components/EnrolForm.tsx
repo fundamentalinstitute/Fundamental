@@ -13,9 +13,11 @@ import LeadForm from "@/components/LeadForm";
 export default function EnrolForm({
   initialMode,
   batches = defaultBatches,
+  programName = "Marketing Management Strategy",
 }: {
   initialMode: BatchMode;
   batches?: Record<BatchMode, Batch>;
+  programName?: string;
 }) {
   const [mode, setMode] = useState<BatchMode>(initialMode);
   const b = batches[mode];
@@ -23,6 +25,7 @@ export default function EnrolForm({
   return (
     <div className="flex flex-col gap-6">
       <div>
+        <p className="overline-label mb-1">{programName}</p>
         <h2 className="mb-3 text-lg font-bold">Choose your batch</h2>
         <div className="grid w-full max-w-xs grid-cols-2 rounded-md border border-line p-1 text-sm font-semibold">
           {(["online", "offline"] as const).map((m) => (
@@ -61,7 +64,7 @@ export default function EnrolForm({
           openWhatsApp
           extra={{
             mode,
-            program: "Marketing Management",
+            program: programName,
             schedule: b.schedule,
             start_date: b.startDate,
             fee: String(b.offerPrice),

@@ -19,7 +19,7 @@ export const generateMetadata = () =>
     path: "/",
     title: "Fundamental Institute — Not a course. A career correction.",
     description:
-      "Live, practitioner-led Marketing Management program in Pune and online. 50 live hours, small batches, internship for the top 20%.",
+      "Live, practitioner-led Marketing Management Strategy program in Pune and online. 72 live hours, small batches, internship for the top 20%.",
   });
 import {
   getBatches,
@@ -111,9 +111,10 @@ export default async function HomePage() {
                   label: "Interested in",
                   type: "select",
                   options: [
-                    "Marketing Management",
-                    "Business Foundations (coming soon)",
-                    "Startup Marketing (coming soon)",
+                    "Marketing Management Strategy",
+                    "Startup Course",
+                    "Business Communication",
+                    "Career Transformation",
                   ],
                   required: true,
                 },
@@ -216,8 +217,8 @@ export default async function HomePage() {
               Marketing <span className="text-brand">Management</span>
             </h2>
             <div className="flex flex-wrap gap-2">
-              <span className="chip">50 hours</span>
-              <span className="chip">3 months</span>
+              <span className="chip">72 hours</span>
+              <span className="chip">6 months</span>
               <span className="chip">Live</span>
               <span className="chip">Certificate</span>
               <span className="chip">Internship for the top 20%</span>
@@ -378,7 +379,7 @@ export default async function HomePage() {
           <div>
             <p className="overline-label mb-2">The method</p>
             <h2 className="section-title">
-              How your 3 months at Fundamental{" "}
+              How your 6 months at Fundamental{" "}
               <span className="text-brand">work</span>
             </h2>
           </div>

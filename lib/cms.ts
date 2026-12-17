@@ -112,7 +112,7 @@ const homeFallback: HomePage = {
   heroHeadlineTop: "Not a course.",
   heroHeadlineAccent: "A career correction.",
   heroSupporting:
-    "For graduates, career switchers and working professionals who were taught the subject but never the job — 50 live hours that end in work you can show a hiring panel.",
+    "For graduates, career switchers and working professionals who were taught the subject but never the job — 72 live hours that end in work you can show a hiring panel.",
   programDescription:
     "One live program that takes you from any background to job-ready marketer — taught from the hiring side of the table.",
   collegeItems: [
@@ -307,9 +307,9 @@ export interface Program {
 }
 
 const programFallback: Program = {
-  title: "Marketing Management",
+  title: "Marketing Management Strategy",
   promise: "Walk into marketing interviews with work worth talking about.",
-  cardPromise: "From any background to job-ready marketer in 3 months.",
+  cardPromise: "From any background to job-ready marketer in 6 months.",
   personas: [
     {
       title: "Fresh graduate",
@@ -564,4 +564,35 @@ export async function getWhatsAppMessages(): Promise<
     null,
   );
   return { ...whatsappMessageDefaults, ...stripNulls(doc ?? {}) };
+}
+
+/* ───────────────────────── courses ───────────────────────── */
+
+import {
+  type Course,
+  type CourseModeInfo,
+  courses as fallbackCourses,
+} from "@/lib/site-config";
+
+/** All courses (4 × online/offline). Sanity "Course" docs override the config. */
+export async function getCourses(): Promise<Course[]> {
+  const docs = await fetchOr<
+    { slug?: string; name?: string; online?: Partial<CourseModeInfo>; offline?: Partial<CourseModeInfo> }[]
+  >(
+    `*[_type == "course"] | order(order asc){ "slug": slug.current, name, online, offline }`,
+    [],
+  );
+  if (!docs.length) return fallbackCourses;
+  return fallbackCourses.map((fb) => {
+    const doc = docs.find((d) => d.slug === fb.slug);
+    if (!doc) return fb;
+    return {
+      ...fb,
+      name: doc.name || fb.name,
+      modes: {
+        online: { ...fb.modes.online, ...stripNulls(doc.online ?? {}) },
+        offline: { ...fb.modes.offline, ...stripNulls(doc.offline ?? {}) },
+      },
+    };
+  });
 }

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import Section from "@/components/Section";
 import EnrolForm from "@/components/EnrolForm";
-import { type BatchMode } from "@/lib/site-config";
-import { getBatches, getSettings } from "@/lib/cms";
+import { type BatchMode, courseModeToBatch } from "@/lib/site-config";
+import { getBatches, getCourses, getSettings } from "@/lib/cms";
 
 export const generateMetadata = () =>
   buildMetadata({
@@ -17,11 +17,28 @@ export const generateMetadata = () =>
 export default async function EnrolPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; course?: string }>;
 }) {
-  const { mode } = await searchParams;
+  const { mode, course } = await searchParams;
   const initialMode: BatchMode = mode === "offline" ? "offline" : "online";
-  const [batches, settings] = await Promise.all([getBatches(), getSettings()]);
+  const [mmBatches, courses, settings] = await Promise.all([
+    getBatches(),
+    getCourses(),
+    getSettings(),
+  ]);
+  // ?course= selects any of the four courses; Marketing Management Strategy
+  // stays the default and keeps its CMS-managed batch docs.
+  const selected =
+    courses.find((c) => c.slug === course) ??
+    courses.find((c) => c.slug === "marketing-management") ??
+    courses[0];
+  const batches =
+    selected.slug === "marketing-management"
+      ? mmBatches
+      : {
+          online: courseModeToBatch(selected, "online"),
+          offline: courseModeToBatch(selected, "offline"),
+        };
   const steps = [
     { t: "A counsellor calls", d: `Within ${settings.replyPromise}` },
     { t: "You get a payment link", d: "EMI available" },
@@ -32,7 +49,7 @@ export default async function EnrolPage({
     <Section>
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="w-full lg:max-w-xl">
-          <EnrolForm initialMode={initialMode} batches={batches} />
+          <EnrolForm initialMode={initialMode} batches={batches} programName={selected.name} />
         </div>
 
         <aside className="flex flex-1 flex-col gap-5">

@@ -7,7 +7,7 @@ export const generateMetadata = () =>
     path: "/brochure",
     title: "Get the full syllabus",
     description:
-      "The 50-hour curriculum by module, batch schedules and fees, the internship rule and certificate — on WhatsApp within a minute.",
+      "The 72-hour curriculum by module, batch schedules and fees, the internship rule and certificate — on WhatsApp within a minute.",
   });
 
 export default function BrochurePage() {
@@ -17,7 +17,7 @@ export default function BrochurePage() {
         <div className="flex flex-1 flex-col gap-4">
           <h1 className="text-4xl font-bold">Get the full syllabus</h1>
           <ul className="list-disc space-y-1 pl-5 text-sm">
-            <li>50-hour curriculum by module</li>
+            <li>72-hour curriculum by module</li>
             <li>Batch schedules and fees</li>
             <li>Internship rule and certificate</li>
           </ul>

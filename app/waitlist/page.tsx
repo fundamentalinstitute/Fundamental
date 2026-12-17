@@ -40,7 +40,7 @@ export default async function WaitlistPage() {
               Not a course. <span className="text-brand">A career correction.</span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed">
-              Training first: a live Marketing Management program taught from
+              Training first: a live Marketing Management Strategy program taught from
               the hiring side. The community is open now; founder programs and
               the Perseverance Fund follow.
             </p>
@@ -81,8 +81,8 @@ export default async function WaitlistPage() {
       <Section tone="mist">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
           <div className="flex flex-1 flex-col gap-3">
-            <h2 className="section-title">Marketing Management</h2>
-            <p className="text-sm">50 hours · 3 months · Online or Offline</p>
+            <h2 className="section-title">Marketing Management Strategy</h2>
+            <p className="text-sm">72 hours · 6 months · Online or Offline</p>
             <p className="text-sm text-muted">
               Online: {on.schedule} · starts {on.startDate}
               <br />

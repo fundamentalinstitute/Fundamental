@@ -13,7 +13,7 @@ export const homeFaq: AccordionItem[] = [
   },
   {
     q: "What are the class timings?",
-    a: "Online runs Monday, Wednesday and Friday, 8:30 to 10 PM — after work hours. Offline runs Saturday and Sunday, 2 to 4 PM at the Hinjewadi studio in Pune, built for working professionals.",
+    a: "Online runs Monday, Wednesday and Friday, 9 to 10 PM — after work hours. Offline runs Saturday and Sunday, 11 AM to 12:30 PM at the Hinjewadi studio in Pune, built for working professionals.",
   },
   {
     q: "Can I pay in instalments?",
@@ -44,7 +44,7 @@ export const programFaq: AccordionItem[] = [
   },
   {
     q: "Class timings",
-    a: "Online: Mon, Wed, Fri, 8:30 to 10 PM. Offline: Sat and Sun, 2 to 4 PM at the Hinjewadi studio, Pune.",
+    a: "Online: Mon, Wed, Fri, 9 to 10 PM. Offline: Sat and Sun, 11 AM to 12:30 PM at the Hinjewadi studio, Pune.",
   },
   {
     q: "Missed classes and recordings",
@@ -72,7 +72,7 @@ export const programFaq: AccordionItem[] = [
   },
   {
     q: "I'm outside Pune",
-    a: "Join the online batch — same curriculum, same mentoring, same certificate and internship eligibility. Timings are 8:30 to 10 PM IST.",
+    a: "Join the online batch — same curriculum, same mentoring, same certificate and internship eligibility. Timings are 9 to 10 PM IST.",
   },
 ];
 
@@ -152,7 +152,7 @@ export interface CurriculumModule {
   topics: string[];
 }
 
-/** 10 modules, 50 hours total — final "Marketing Management: Curriculum". */
+/** 10 modules, 72 hours total — final "Marketing Management Strategy: Curriculum". */
 export const curriculum: CurriculumModule[] = [
   {
     title: "Marketing & Digital Foundations",
@@ -318,7 +318,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       "Every year, lakhs of graduates leave college with a degree in one hand and a resume nobody calls back in the other. The NASSCOM number that gets quoted — roughly half of graduates unemployable in their field — is not a comment on talent. It is a comment on what colleges optimise for.",
       "Colleges teach the subject: definitions, theories, end-of-chapter questions. Companies hire for the job: can you run the campaign, read the funnel, write the brief, present the work. These are different skills, and the gap between them is exactly the gap an interview exposes.",
-      "The fix is not another recorded course. It is reps — real briefs, reviewed by someone from the hiring side, until the work is good enough to show a panel. That is the entire design philosophy behind Fundamental's 50 live hours.",
+      "The fix is not another recorded course. It is reps — real briefs, reviewed by someone from the hiring side, until the work is good enough to show a panel. That is the entire design philosophy behind Fundamental's 72 live hours.",
     ],
   },
   {
@@ -344,9 +344,9 @@ export const blogPosts: BlogPost[] = [
     readMinutes: 4,
     date: "5 Sep 2026",
     body: [
-      "The online batch runs Monday, Wednesday and Friday, 8:30 to 10 PM — focused evening sessions after your workday ends. It suits students and working professionals alike.",
-      "The offline batch runs Saturday and Sunday afternoons, 2 to 4 PM, at the Hinjewadi studio. In-person sessions, mock interviews, and the energy of a room. It is built for people who want their weekdays untouched.",
-      "Whichever you pick, the curriculum, mentoring, certificate and internship eligibility are identical. Choose the rhythm you can actually sustain for 3 months.",
+      "The online batch runs Monday, Wednesday and Friday, 9 to 10 PM — focused evening sessions after your workday ends. It suits students and working professionals alike.",
+      "The offline batch runs Saturday and Sunday mornings, 11 AM to 12:30 PM, at the Hinjewadi studio. In-person sessions, mock interviews, and the energy of a room. It is built for people who want their weekdays untouched.",
+      "Whichever you pick, the curriculum, mentoring, certificate and internship eligibility are identical. Choose the rhythm you can actually sustain for 6 months.",
     ],
   },
 ];

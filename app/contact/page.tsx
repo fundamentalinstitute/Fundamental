@@ -36,7 +36,7 @@ export default async function ContactPage() {
                 label: "Interested in",
                 type: "select",
                 options: [
-                  "Marketing Management",
+                  "Marketing Management Strategy",
                   "Community",
                   "Founder programs",
                   "Something else",
