@@ -40,7 +40,7 @@ export const batches: Record<BatchMode, Batch> = {
     mode: "online",
     label: "Online",
     schedule: "Mon, Wed, Fri, 8:30 to 10 PM",
-    startDate: "7 Dec 2026",
+    startDate: "15 Feb 2027",
     seats: 30,
     seatsLeft: 25,
     listPrice: 79999,
@@ -57,7 +57,7 @@ export const batches: Record<BatchMode, Batch> = {
     mode: "offline",
     label: "Offline",
     schedule: "Sat and Sun, 2 to 4 PM",
-    startDate: "5 Dec 2026",
+    startDate: "15 Feb 2027",
     seats: 15,
     seatsLeft: 13,
     listPrice: 89999,
@@ -75,7 +75,7 @@ export const batches: Record<BatchMode, Batch> = {
 
 export const emiFrom = 4999;
 
-export const applicationDeadline = "1 Dec 2026";
+export const applicationDeadline = "10 Feb 2027";
 
 export function discountPct(b: Batch) {
   const pct = Math.round((1 - b.offerPrice / b.listPrice) * 1000) / 10;
